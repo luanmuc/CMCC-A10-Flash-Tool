@@ -15,7 +15,15 @@ dist/
 .DS_Store
 Thumbs.db
 
-# 审计/过程文档不进入发布仓库
+# 本机参考文档与审计/过程记录，不进入发布仓库
 *审计*
 审计修复说明-*.md
 D方案-操作流程-v2.1.4.md
+D方案-操作流程-v2.1.5.md
+v2.0-整套安装.md
+v2.1-D首刷.md
+使用说明.md
+内置固件-v1.9.md
+功能地图.md
+架构说明.md
+images/firmware/README.md
