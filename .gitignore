@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+
+# 本地构建与临时文件
+build/
+dist/
+*.zip
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 审计/过程文档不进入发布仓库
+*审计*
+审计修复说明-*.md
+D方案-操作流程-v2.1.4.md

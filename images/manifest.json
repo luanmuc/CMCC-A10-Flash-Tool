@@ -1,0 +1,70 @@
+{
+  "note": "default 为作者发布的成品；ubootmod 为按作者 build.sh 原样编译（VARIANT=ubootmod，VERSION=2025，MULTI_LAYOUT=0，FIXED_MTDPARTS=1）。RAM 引导 BL2 统一用作者 2026.03.27 的 preloader。本文件只管 BL2/FIP；系统固件（ImmortalWrt 24.10.7 / 25.12.2）见 firmware/manifest.json，不要混用。D 的 ubootmod BL2 固定用官方 24.10.7 preloader；换 25.12.2 系统不换 BL2。",
+  "variants": {
+    "default": {
+      "label": "作者成品 default（SP2）",
+      "note": "直接使用作者 2026.10.30 发布的 BL2/FIP，未做任何修改；default 布局（NMBM，112M ubi）。",
+      "cmcc_a10": {
+        "bl2_ram": {
+          "ddr3-bga": "bl2-ram-ddr3-bga.bin",
+          "ddr4": "bl2-ram-ddr4.bin"
+        },
+        "bl2_flash": "bl2-cmcc_a10-128m.bin",
+        "fip": "fip-cmcc_a10-128m.bin",
+        "md5": {
+          "bl2_ram.ddr3-bga": "990027bc51928c5dcd429f219696bcc6",
+          "bl2_ram.ddr4": "76c0845ff10f59fe0af9b8c0ce3408f4",
+          "bl2_flash": "1e26cfc4a089e3a52b0ceaf5976ea1aa",
+          "fip": "c73ad419bc56bb761e2bada789924b7e"
+        }
+      },
+      "cmcc_a10_256m": {
+        "bl2_ram": {
+          "ddr3-bga": "bl2-ram-ddr3-bga.bin",
+          "ddr4": "bl2-ram-ddr4.bin"
+        },
+        "bl2_flash": "bl2-cmcc_a10-256m.bin",
+        "fip": "fip-cmcc_a10-256m.bin",
+        "md5": {
+          "bl2_ram.ddr3-bga": "990027bc51928c5dcd429f219696bcc6",
+          "bl2_ram.ddr4": "76c0845ff10f59fe0af9b8c0ce3408f4",
+          "bl2_flash": "c83de1e90ab650a67638bccd7808281a",
+          "fip": "41f89f82a533be115a4fe9f98ae6b225"
+        }
+      }
+    },
+    "ubootmod": {
+      "label": "ubootmod FIT（自编，保留 OpenWrt 用）",
+      "note": "按作者 build.sh 原样编译：VERSION=2025 VARIANT=ubootmod MULTI_LAYOUT=0 FIXED_MTDPARTS=1；FIT + UBI 环境变量。按作者 README，BL2 用 OpenWrt/ImmortalWrt 的 ubootmod preloader；普通 ②/C 只写 FIP，D 首刷才写 preloader。",
+      "write_bl2": false,
+      "cmcc_a10": {
+        "bl2_ram": {
+          "ddr3-bga": "bl2-ram-ddr3-bga.bin",
+          "ddr4": "bl2-ram-ddr4.bin"
+        },
+        "bl2_flash": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin",
+        "fip": "fip-cmcc_a10-128m-ubootmod.bin",
+        "md5": {
+          "bl2_ram.ddr3-bga": "990027bc51928c5dcd429f219696bcc6",
+          "bl2_ram.ddr4": "76c0845ff10f59fe0af9b8c0ce3408f4",
+          "bl2_flash": "87e9c71e64085d2c53ef7897f22d6ad0",
+          "fip": "9f8357e7f2f316487fb9197282608774"
+        }
+      },
+      "cmcc_a10_256m": {
+        "bl2_ram": {
+          "ddr3-bga": "bl2-ram-ddr3-bga.bin",
+          "ddr4": "bl2-ram-ddr4.bin"
+        },
+        "bl2_flash": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin",
+        "fip": "fip-cmcc_a10-256m-ubootmod.bin",
+        "md5": {
+          "bl2_ram.ddr3-bga": "990027bc51928c5dcd429f219696bcc6",
+          "bl2_ram.ddr4": "76c0845ff10f59fe0af9b8c0ce3408f4",
+          "bl2_flash": "87e9c71e64085d2c53ef7897f22d6ad0",
+          "fip": "8f2504fa91f108da88ec0ab270b66bb8"
+        }
+      }
+    }
+  }
+}

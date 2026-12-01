@@ -1,0 +1,120 @@
+{
+  "distribution": "ImmortalWrt",
+  "release": "24.10.7 / 25.12.2",
+  "release_date": "2026-11-22 / 2026-09-06",
+  "source": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/ ; https://downloads.immortalwrt.org/releases/25.12.2/targets/mediatek/filogic/",
+  "model": "CMCC-A10 / MT7981",
+  "note": "ImmortalWrt 官方 cmcc_a10 镜像：24.10.7（old stable）与 25.12.2（stable）。官方只提供 stock 与 ubootmod 两套，没有 default 变体（default 是作者 NMBM 112/230 MiB 布局）。以下文件均已按官方 sha256sums 逐个核对，并随工具一起打包；载入时工具会再次校验大小和 SHA256。",
+  "layouts": {
+    "stock": {
+      "label": "stock / 原厂 OpenWrt 布局",
+      "available": true,
+      "ubi": "65536k（64 MiB）",
+      "note": "stock 固件的 ubi 固定 64 MiB；适合 stock U-Boot/原厂布局。128M 与 256M 的 stock 分区表可能相同，不能靠 ubi 大小反推 NAND 容量。"
+    },
+    "ubootmod": {
+      "label": "ubootmod / OpenWrt U-Boot 布局",
+      "available": true,
+      "ubi": "128M 约 122 MiB；256M 约 250 MiB",
+      "note": "ubootmod 固件用于 OpenWrt U-Boot 布局（无 NMBM，UBOOTENV_IN_UBI=1）；128M/256M 的 ubi 大小不同，写入前用当前 /proc/mtd 或 /sysinfo 核对。"
+    },
+    "default": {
+      "label": "作者 default（NMBM，112/230 MiB ubi）",
+      "available": false,
+      "ubi": "128M 114688k（112 MiB）；256M 235520k（230 MiB）",
+      "note": "ImmortalWrt 24.10.7 官方没有 cmcc_a10 default 变体。default 是作者自定义 NMBM 布局：128M ubi 112 MiB，256M ubi 230 MiB（另有 expand 114M 变体，不叫 default）；和官方 stock 64 MiB、ubootmod 122/250 MiB 都不同；禁止用 stock/ubootmod 镜像冒充 default。default 要刷系统，只能自备按该 DTS 构建的固件，或先切到 stock/ubootmod 布局。"
+    }
+  },
+  "images": [
+    {
+      "id": "immortalwrt-24.10.7-stock-sysupgrade",
+      "label": "ImmortalWrt 24.10.7 · stock · sysupgrade（SSH 推荐）",
+      "file": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-squashfs-sysupgrade.bin",
+      "layout": "stock",
+      "kind": "openwrt-sysupgrade",
+      "role": "ssh-sysupgrade",
+      "recommended": true,
+      "note": "原厂 / stock OpenWrt 布局的系统升级包；SSH 内 sysupgrade 优先用这个。",
+      "size": 13753183,
+      "sha256": "638163e2bfeeb2e223aa4b5963da2cbc4512136ce8585e878a69efba32e2c8dd",
+      "version": "24.10.7",
+      "release_date": "2026-11-22",
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-squashfs-sysupgrade.bin"
+    },
+    {
+      "id": "immortalwrt-24.10.7-stock-factory",
+      "label": "ImmortalWrt 24.10.7 · stock · factory（U-Boot 网页）",
+      "file": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-squashfs-factory.bin",
+      "layout": "stock",
+      "kind": "ubi",
+      "role": "web-factory",
+      "recommended": false,
+      "note": "UBI 原始镜像；用于 U-Boot 网页 /upload firmware，不能直接 sysupgrade。",
+      "size": 15335424,
+      "sha256": "ae42ebc1fac75619e24bd0fa3fdb8bf3cafb15352b80efc52250ad8ab39f5adf",
+      "version": "24.10.7",
+      "release_date": "2026-11-22",
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-squashfs-factory.bin"
+    },
+    {
+      "id": "immortalwrt-24.10.7-stock-initramfs",
+      "label": "ImmortalWrt 24.10.7 · stock · initramfs（TFTP 救援）",
+      "file": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-initramfs-kernel.bin",
+      "layout": "stock",
+      "kind": "openwrt-initramfs",
+      "role": "tftp-initramfs",
+      "recommended": false,
+      "note": "只用于 TFTP/内存启动，不是永久固件；启动后再 sysupgrade 正式包。",
+      "size": 13105956,
+      "sha256": "c33e2d7ccf1fc54650bc12e44fa199eea24f305799f0383d8a94d1c4ed9f31a7",
+      "version": "24.10.7",
+      "release_date": "2026-11-22",
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-stock-initramfs-kernel.bin"
+    },
+    {
+      "id": "immortalwrt-24.10.7-ubootmod-sysupgrade",
+      "label": "ImmortalWrt 24.10.7 · ubootmod · sysupgrade（SSH 推荐）",
+      "file": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-squashfs-sysupgrade.itb",
+      "layout": "ubootmod",
+      "kind": "openwrt-sysupgrade",
+      "role": "ssh-sysupgrade",
+      "recommended": true,
+      "note": "OpenWrt U-Boot 布局的 sysupgrade itb；SSH 内 sysupgrade 优先用这个。",
+      "size": 15967409,
+      "sha256": "92620b5f4d0ef5bb60107bfa411b4264e677d024c3dac9aadd9910d809657f23",
+      "version": "24.10.7",
+      "release_date": "2026-11-22",
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-squashfs-sysupgrade.itb"
+    },
+    {
+      "id": "immortalwrt-24.10.7-ubootmod-recovery",
+      "label": "ImmortalWrt 24.10.7 · ubootmod · recovery（TFTP 救援）",
+      "file": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-initramfs-recovery.itb",
+      "layout": "ubootmod",
+      "kind": "openwrt-initramfs",
+      "role": "tftp-initramfs",
+      "recommended": false,
+      "note": "只用于 TFTP/内存启动，不是永久固件；启动后再 sysupgrade 正式包。",
+      "size": 13107200,
+      "sha256": "02dec4c2d9bd40315d3eb233899d6c455515f1823068f1fbd41e7a328e732c74",
+      "version": "24.10.7",
+      "release_date": "2026-11-22",
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-initramfs-recovery.itb"
+    },
+    {
+      "id": "immortalwrt-25.12.2-ubootmod-sysupgrade",
+      "label": "ImmortalWrt 25.12.2 · ubootmod · sysupgrade（最新稳定版）",
+      "file": "immortalwrt-25.12.2-mediatek-filogic-cmcc_a10-ubootmod-squashfs-sysupgrade.itb",
+      "layout": "ubootmod",
+      "kind": "openwrt-sysupgrade",
+      "role": "ssh-sysupgrade",
+      "recommended": false,
+      "note": "官方 25.12.2 stable 的 ubootmod sysupgrade ITB；D 首刷/只升级系统可选。D 的 recovery 仍用 24.10.7 临时启动，不写 flash。",
+      "size": 16671365,
+      "sha256": "981cd0a79d92ae81e7e4e99a6b9cc99ec1a826159c01cffb083d218cf2c31056",
+      "version": "25.12.2",
+      "release_date": "2026-09-06",
+      "source_url": "https://downloads.immortalwrt.org/releases/25.12.2/targets/mediatek/filogic/immortalwrt-25.12.2-mediatek-filogic-cmcc_a10-ubootmod-squashfs-sysupgrade.itb"
+    }
+  ]
+}

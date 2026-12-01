@@ -1,0 +1,348 @@
+{
+  "schema": 1,
+  "note": "整套安装方案层：只引用 images/manifest.json 的 BL2/FIP 和 images/firmware/manifest.json 的系统镜像，不复制文件。当前只登记真实存在且已核对哈希的组合；缺的组合不会伪装成可用。A=作者 default 引导 + stock 布局 + 官方 stock 系统；B=作者 default 引导 + default 布局 + 自编 default 系统；C=作者源码 ubootmod 引导（本地编译） + 官方 ubootmod 系统（只适用于已经具备 ubootmod BL2 的设备）；D=任意状态首刷/救砖到 ubootmod（串口 BROM 载入，写官方 preloader 到 BL2 + 按作者源码本地编译的 FIP，清 UBI 后启动 recovery 再 sysupgrade）。",
+  "bootloaders": {
+    "default-sp2-128m": {
+      "id": "default-sp2-128m",
+      "label": "作者 default · SP2 · 128M",
+      "atf": "SP2",
+      "uboot": "2025.07.1-Mediatek",
+      "variant": "default",
+      "capacity": 128,
+      "write_bl2": true,
+      "bl2": "bl2-cmcc_a10-128m.bin",
+      "fip": "fip-cmcc_a10-128m.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "1d77d1d692d087a52414b1585ccb9931c5a7ab2478bd1ccbf52cf4b70b1735ce",
+      "fip_sha256": "3c217c7aea52bdbece82fc7d9e0b6af27c645c7d556db45022bc708a9b6a2198",
+      "layouts": [
+        "stock",
+        "default",
+        "expand"
+      ],
+      "stock_layout": true,
+      "source_url": "https://github.com/Yuzhii0718/bl-mt798x-dhcpd/releases/tag/2026.10.30-1213-all",
+      "note": "作者 2026.10.30 成品；FIP 内含 stock/default/expand 布局，切 stock 需要设 mtd_layout=stock。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "default-sp2-256m": {
+      "id": "default-sp2-256m",
+      "label": "作者 default · SP2 · 256M",
+      "atf": "SP2",
+      "uboot": "2025.07.1-Mediatek",
+      "variant": "default",
+      "capacity": 256,
+      "write_bl2": true,
+      "bl2": "bl2-cmcc_a10-256m.bin",
+      "fip": "fip-cmcc_a10-256m.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "ed22b6bfe4617988dc165fa6b612b96c6e1beab871db18fb89af85a4f8665f4c",
+      "fip_sha256": "0b6eda1dcc2f2ac2052cbb0fd621154f4f2da2f625e700689ee3994c11f3cd6d",
+      "layouts": [
+        "default"
+      ],
+      "stock_layout": false,
+      "source_url": "https://github.com/Yuzhii0718/bl-mt798x-dhcpd/releases/tag/2026.10.30-1213-all",
+      "note": "作者 2026.10.30 成品；256M 配置是固定 230M ubi（无 multi-layout），不能切 stock/expand；A 的 stock 只能走 128M 组合。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "default-sp1-128m": {
+      "id": "default-sp1-128m",
+      "label": "作者 default · SP1 · 128M",
+      "atf": "SP1",
+      "uboot": "2025.07",
+      "variant": "default",
+      "capacity": 128,
+      "write_bl2": true,
+      "bl2": "bl2-cmcc_a10-128m-sp1.bin",
+      "fip": "fip-cmcc_a10-128m-sp1.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "614610d17864e6573d0a2d0453ba0780f2f64231e5955f797e8ec5342f9d941d",
+      "fip_sha256": "80f2ba30e48c74da4ce99ebff7e0c8ebb4963d3ce2102ef2caa8641c3077a62f",
+      "layouts": [
+        "default",
+        "expand"
+      ],
+      "stock_layout": false,
+      "source_url": "https://github.com/Yuzhii0718/bl-mt798x-dhcpd/releases/tag/2026.03.13-1213-all",
+      "note": "作者 SP1 发布件；FIP 只含 default/expand，不能用于 A 的 stock 布局。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "default-sp1-256m": {
+      "id": "default-sp1-256m",
+      "label": "作者 default · SP1 · 256M",
+      "atf": "SP1",
+      "uboot": "2025.07",
+      "variant": "default",
+      "capacity": 256,
+      "write_bl2": true,
+      "bl2": "bl2-cmcc_a10-256m-sp1.bin",
+      "fip": "fip-cmcc_a10-256m-sp1.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "a4e96e8b20ff698f670571adaa94ce20bebbce20e96c52fa5ec8c7e47de5c0a5",
+      "fip_sha256": "360765d58be4a9edd1099275d97a74c2d3ac7fb7a566938b676b97b86ebc489b",
+      "layouts": [
+        "default"
+      ],
+      "stock_layout": false,
+      "source_url": "https://github.com/Yuzhii0718/bl-mt798x-dhcpd/releases/tag/2026.03.13-1213-all",
+      "note": "作者 SP1 发布件；256M 固定 default 230M 布局，不能用于 stock。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "ubootmod-2025-128m": {
+      "id": "ubootmod-2025-128m",
+      "label": "作者源码 ubootmod（本地编译） · 2025 · 128M",
+      "atf": "2025",
+      "uboot": "2025.07.0-Mediatek",
+      "variant": "ubootmod",
+      "capacity": 128,
+      "write_bl2": false,
+      "bl2": "",
+      "fip": "fip-cmcc_a10-128m-ubootmod.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "",
+      "fip_sha256": "616e70cf6dd7d1bab5846017b544dcba35ffdd225f2abd7fb75cde17c5338b33",
+      "layouts": [
+        "ubootmod"
+      ],
+      "stock_layout": false,
+      "source_url": "local build: VERSION=2025 VARIANT=ubootmod；上游没有等价发布件/官方 SHA256，fip_sha256 只是本地构建哈希",
+      "note": "按作者 build.sh 自编；只写 FIP，BL2 保留设备上 OpenWrt/ImmortalWrt 的 ubootmod preloader。 注意：FIP 是本地编译，不能把本地 SHA256 当成上游发布哈希。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "ubootmod-2025-256m": {
+      "id": "ubootmod-2025-256m",
+      "label": "作者源码 ubootmod（本地编译） · 2025 · 256M",
+      "atf": "2025",
+      "uboot": "2025.07.0-Mediatek",
+      "variant": "ubootmod",
+      "capacity": 256,
+      "write_bl2": false,
+      "bl2": "",
+      "fip": "fip-cmcc_a10-256m-ubootmod.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "",
+      "fip_sha256": "b921d3d9f2816b04273c304f6aaeb453e7dc5ef5f164735cf282934969406479",
+      "layouts": [
+        "ubootmod"
+      ],
+      "stock_layout": false,
+      "source_url": "local build: VERSION=2025 VARIANT=ubootmod；上游没有等价发布件/官方 SHA256，fip_sha256 只是本地构建哈希",
+      "note": "按作者 build.sh 自编；只写 FIP，BL2 保留设备上 OpenWrt/ImmortalWrt 的 ubootmod preloader。 注意：FIP 是本地编译，不能把本地 SHA256 当成上游发布哈希。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "ubootmod-first-128m": {
+      "id": "ubootmod-first-128m",
+      "label": "作者源码 ubootmod（本地编译） · 2025 · 128M · D 首刷",
+      "atf": "2025",
+      "uboot": "2025.07.0-Mediatek",
+      "variant": "ubootmod",
+      "capacity": 128,
+      "write_bl2": true,
+      "bl2": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin",
+      "fip": "fip-cmcc_a10-128m-ubootmod.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "7a82747d08ff007b824ce95e83a74458fc93650cbb20b688ae790f00c5c406a0",
+      "fip_sha256": "616e70cf6dd7d1bab5846017b544dcba35ffdd225f2abd7fb75cde17c5338b33",
+      "layouts": [
+        "ubootmod"
+      ],
+      "stock_layout": false,
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin + local build: VERSION=2025 VARIANT=ubootmod；上游没有等价发布件/官方 SHA256，fip_sha256 只是本地构建哈希",
+      "note": "D 首刷专用：官方 ubootmod preloader 写 BL2，按作者源码本地编译的 FIP 写 FIP。只允许从串口 BROM 载入 RAM BL2+FIP 后写入；不能给普通 C 更新用。 注意：FIP 是本地编译，不能把本地 SHA256 当成上游发布哈希。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    },
+    "ubootmod-first-256m": {
+      "id": "ubootmod-first-256m",
+      "label": "作者源码 ubootmod（本地编译） · 2025 · 256M · D 首刷",
+      "atf": "2025",
+      "uboot": "2025.07.0-Mediatek",
+      "variant": "ubootmod",
+      "capacity": 256,
+      "write_bl2": true,
+      "bl2": "immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin",
+      "fip": "fip-cmcc_a10-256m-ubootmod.bin",
+      "bl2_ram_ddr3": "bl2-ram-ddr3-bga.bin",
+      "bl2_ram_ddr4": "bl2-ram-ddr4.bin",
+      "bl2_sha256": "7a82747d08ff007b824ce95e83a74458fc93650cbb20b688ae790f00c5c406a0",
+      "fip_sha256": "b921d3d9f2816b04273c304f6aaeb453e7dc5ef5f164735cf282934969406479",
+      "layouts": [
+        "ubootmod"
+      ],
+      "stock_layout": false,
+      "source_url": "https://downloads.immortalwrt.org/releases/24.10.7/targets/mediatek/filogic/immortalwrt-24.10.7-mediatek-filogic-cmcc_a10-ubootmod-preloader.bin + local build: VERSION=2025 VARIANT=ubootmod；上游没有等价发布件/官方 SHA256，fip_sha256 只是本地构建哈希",
+      "note": "D 首刷专用：官方 ubootmod preloader 写 BL2，按作者源码本地编译的 FIP 写 FIP。只允许从串口 BROM 载入 RAM BL2+FIP 后写入；不能给普通 C 更新用。 注意：FIP 是本地编译，不能把本地 SHA256 当成上游发布哈希。",
+      "bl2_ram_ddr3_sha256": "2264f9c142f10f28dbf60361a2a5261f8d1fd5feaf291ebfe4d365c197076e2f",
+      "bl2_ram_ddr4_sha256": "8dcc94fade62eac98e4f823e7379206b079693b69a2840cd9bd9041e58e9149f"
+    }
+  },
+  "systems": {
+    "stock-factory": {
+      "id": "stock-factory",
+      "label": "官方 ImmortalWrt 24.10.7 · stock · factory",
+      "firmware_id": "immortalwrt-24.10.7-stock-factory",
+      "layout": "stock",
+      "role": "web-factory",
+      "official": true,
+      "transport": "web",
+      "available": true,
+      "note": "UBI 原始镜像，只能从 U-Boot 网页 /upload firmware 写入；首次切 stock 必须用它重建 UBI。"
+    },
+    "ubootmod-sysupgrade": {
+      "id": "ubootmod-sysupgrade",
+      "label": "官方 ImmortalWrt 24.10.7 · ubootmod · sysupgrade",
+      "firmware_id": "immortalwrt-24.10.7-ubootmod-sysupgrade",
+      "layout": "ubootmod",
+      "role": "ssh-sysupgrade",
+      "official": true,
+      "transport": "ssh",
+      "available": true,
+      "note": "ubootmod 没有 factory；系统层必须在已启动的 OpenWrt 里 sysupgrade。"
+    },
+    "ubootmod-first-system": {
+      "id": "ubootmod-first-system",
+      "label": "官方 ImmortalWrt 24.10.7 · ubootmod · sysupgrade（D 首刷）",
+      "firmware_id": "immortalwrt-24.10.7-ubootmod-sysupgrade",
+      "layout": "ubootmod",
+      "role": "first-install",
+      "official": true,
+      "transport": "ssh",
+      "available": true,
+      "note": "先由 U-Boot 网页加载 ubootmod recovery，SSH 进临时系统后清 ubi，再 sysupgrade；不能当 factory 直接写。"
+    },
+    "default-selfbuild": {
+      "id": "default-selfbuild",
+      "label": "自编 default 系统（需手动选择）",
+      "firmware_id": "",
+      "layout": "default",
+      "role": "web-factory",
+      "official": false,
+      "transport": "web",
+      "available": false,
+      "file_hint": "按作者 default DTS 构建的 factory/UBI 或 sysupgrade 镜像；没有官方现成文件。",
+      "note": "官方 24.10.7 没有 cmcc_a10-default。工具不伪造系统镜像；没有自编文件时 B 方案判红。"
+    },
+    "ubootmod-25.12.2-system": {
+      "id": "ubootmod-25.12.2-system",
+      "label": "官方 ImmortalWrt 25.12.2 · ubootmod · sysupgrade（D 首刷）",
+      "firmware_id": "immortalwrt-25.12.2-ubootmod-sysupgrade",
+      "layout": "ubootmod",
+      "role": "first-install",
+      "official": true,
+      "transport": "ssh",
+      "available": true,
+      "note": "D 的最终系统可换 25.12.2；recovery 仍是 24.10.7 临时启动，清 ubi 后 SSH sysupgrade。"
+    }
+  },
+  "plans": {
+    "A": {
+      "id": "A",
+      "label": "A · 作者 default 引导 + stock 布局 + 官方 stock",
+      "target_layout": "stock",
+      "boot_variant": "default",
+      "boots": {
+        "128": {
+          "SP2": "default-sp2-128m"
+        }
+      },
+      "system_id": "stock-factory",
+      "modes": [
+        "boot_only",
+        "full",
+        "layout"
+      ],
+      "env_layout": "stock",
+      "requires_serial": true,
+      "note": "完全使用作者 BL2/FIP，保留作者网页后台；系统是官方 stock。ubi 固定 64M，256M 机器会浪费大部分 NAND。 256M 暂无支持 stock 的成品 FIP（作者 256M 是固定 230M），A 只开放 128M stock。"
+    },
+    "B": {
+      "id": "B",
+      "label": "B · 作者 default 引导 + default 布局 + 自编 default",
+      "target_layout": "default",
+      "boot_variant": "default",
+      "boots": {
+        "128": {
+          "SP1": "default-sp1-128m",
+          "SP2": "default-sp2-128m"
+        },
+        "256": {
+          "SP1": "default-sp1-256m",
+          "SP2": "default-sp2-256m"
+        }
+      },
+      "system_id": "default-selfbuild",
+      "modes": [
+        "boot_only",
+        "full",
+        "layout"
+      ],
+      "env_layout": "default",
+      "requires_serial": true,
+      "note": "空间 112/230M；系统必须按作者 default DTS 自编。没有自编文件时只能写引导，不能完成整套安装。"
+    },
+    "C": {
+      "id": "C",
+      "label": "C · 作者源码 ubootmod（本地编译） 引导 + 官方 ubootmod",
+      "target_layout": "ubootmod",
+      "boot_variant": "ubootmod",
+      "boots": {
+        "128": {
+          "2025": "ubootmod-2025-128m"
+        },
+        "256": {
+          "2025": "ubootmod-2025-256m"
+        }
+      },
+      "system_id": "ubootmod-sysupgrade",
+      "modes": [
+        "boot_only",
+        "full"
+      ],
+      "env_layout": "",
+      "requires_serial": true,
+      "note": "只写 FIP，BL2 保留官方 ubootmod preloader；只适用于设备本来就有 ubootmod BL2 的情况。从 stock/default 首次切 ubootmod 请用 D 方案（D 才写 BL2）。"
+    },
+    "D": {
+      "id": "D",
+      "label": "D · 首刷/救砖到 ubootmod（24.10.7 / 25.12.2 系统可选）",
+      "target_layout": "ubootmod",
+      "boot_variant": "ubootmod",
+      "boots": {
+        "128": {
+          "2025": "ubootmod-first-128m"
+        },
+        "256": {
+          "2025": "ubootmod-first-256m"
+        }
+      },
+      "system_id": "ubootmod-first-system",
+      "recovery_firmware_id": "immortalwrt-24.10.7-ubootmod-recovery",
+      "ssh_host": "192.168.1.1",
+      "modes": [
+        "first"
+      ],
+      "env_layout": "ubootmod",
+      "requires_serial": true,
+      "first_install": true,
+      "note": "不要求当前布局/BL2/FIP。入口只能是串口 BROM（载入 RAM BL2+FIP）或已在线 U-Boot 网页；不能从运行中的 SSH 救援系统直接开始。随后网页写官方 ubootmod preloader 到 BL2、按作者源码本地编译的 FIP 到 FIP；清 UBI 后加载 24.10.7 ubootmod recovery，SSH sysupgrade 到选定的官方系统（24.10.7 或 25.12.2）。",
+      "system_ids": [
+        "ubootmod-first-system",
+        "ubootmod-25.12.2-system"
+      ]
+    }
+  }
+}
